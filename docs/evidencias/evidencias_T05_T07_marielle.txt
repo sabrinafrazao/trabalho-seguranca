@@ -1,0 +1,57 @@
+# Evidencia T05, T06 e T07 - ferramenta avaliada (tag v1.0-entrega, commit 38863c5)
+# Executado em 2026-12-03, Windows PowerShell 5.1 (Windows 10.0.26300). Saida copiada do terminal sem alteracoes.
+# Observacao: o Activate.ps1 foi bloqueado pela politica de execucao do PowerShell; os testes usaram o python do PATH
+# (a biblioteca cryptography ja estava instalada, e a ferramenta rodou normalmente).
+
+PS C:\Users\marie> cd C:\dev\testes_mari
+PS C:\dev\testes_mari> .\..\avaliado\.venv\Scripts\Activate.ps1
+.\..\avaliado\.venv\Scripts\Activate.ps1 : File
+C:\dev\avaliado\.venv\Scripts\Activate.ps1 cannot be loaded because
+running scripts is disabled on this system. For more information, see
+about_Execution_Policies at
+https:/go.microsoft.com/fwlink/?LinkID=135170.
+At line:1 char:1
++ .\..\avaliado\.venv\Scripts\Activate.ps1
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : SecurityError: (:) [], PSSecurityExcepti
+   on
+    + FullyQualifiedErrorId : UnauthorizedAccess
+PS C:\dev\testes_mari> chcp 65001 | Out-Null; $env:PYTHONUTF8 = "1"
+PS C:\dev\testes_mari> $A = "C:\dev\avaliado\seguranca.py"
+PS C:\dev\testes_mari> Remove-Item chaves\*.pem, doc.sig -ErrorAction SilentlyContinue
+PS C:\dev\testes_mari>
+PS C:\dev\testes_mari> "=== T05"
+=== T05
+PS C:\dev\testes_mari> python $A keygen chaves\privA.pem chaves\pubA.pem
+
+OK: Par de chaves Ed25519 gerado com sucesso.
+  Chave privada (PKCS#8): chaves\privA.pem
+  Chave pública (SPKI):   chaves\pubA.pem
+PS C:\dev\testes_mari> python $A sign doc.txt chaves\privA.pem doc.sig
+OK: Documento assinado com sucesso (64 bytes gravados em 'doc.sig').
+PS C:\dev\testes_mari> python $A verify doc.txt chaves\pubA.pem doc.sig; "exit: $LASTEXITCODE"
+VALIDA: A assinatura digital é válida.
+exit: 0
+PS C:\dev\testes_mari> "tamanho do doc.sig: $((Get-Item doc.sig).Length)"
+tamanho do doc.sig: 64
+PS C:\dev\testes_mari>
+PS C:\dev\testes_mari> "=== T06"
+=== T06
+PS C:\dev\testes_mari> "hash doc.txt:                $((Get-FileHash doc.txt).Hash.ToLower())"
+hash doc.txt:                a100c4f56d1d51e67578a010cd0146785bb167dbbc7546190875a9ad99166518
+PS C:\dev\testes_mari> "hash doc_alterado_1letra.txt: $((Get-FileHash doc_alterado_1letra.txt).Hash.ToLower())"
+hash doc_alterado_1letra.txt: bd3c07f978b4de920d240443b59c715a0d5fa6d6ad3263d11f830c28a844d367
+PS C:\dev\testes_mari> python $A verify doc_alterado_1letra.txt chaves\pubA.pem doc.sig; "exit: $LASTEXITCODE"
+INVALIDA: A assinatura digital é inválida para o documento ou chave pública informados.
+exit: 1
+PS C:\dev\testes_mari>
+PS C:\dev\testes_mari> "=== T07"
+=== T07
+PS C:\dev\testes_mari> python $A keygen chaves\privB.pem chaves\pubB.pem
+
+OK: Par de chaves Ed25519 gerado com sucesso.
+  Chave privada (PKCS#8): chaves\privB.pem
+  Chave pública (SPKI):   chaves\pubB.pem
+PS C:\dev\testes_mari> python $A verify doc.txt chaves\pubB.pem doc.sig; "exit: $LASTEXITCODE"
+INVALIDA: A assinatura digital é inválida para o documento ou chave pública informados.
+exit: 1

@@ -1,0 +1,17 @@
+# Evidencia NC-01 - check do README da ferramenta avaliada no Windows (2026-12-03, Windows PowerShell 5.1)
+
+PS C:\dev\avaliado> python $A check exemplos/declaracao_ficticia.txt fc9d8f7a75476ea69dd74e475597569c5b02fbeadfa40b33ff63d8ee35f5110a; "exit: $LASTEXITCODE"
+DIVERGENTE: O hash SHA-256 do documento não corresponde à referência.
+  Esperado:  fc9d8f7a75476ea69dd74e475597569c5b02fbeadfa40b33ff63d8ee35f5110a
+  Calculado: 854d2bea94e393e06a474b14f492222d9e22825548d114172b6ac44e98f7b460
+exit: 1
+PS C:\dev\avaliado> python $A hash exemplos/declaracao_ficticia.txt
+854d2bea94e393e06a474b14f492222d9e22825548d114172b6ac44e98f7b460
+PS C:\dev\avaliado> certutil -hashfile exemplos\declaracao_ficticia.txt SHA256
+SHA256 hash of exemplos\declaracao_ficticia.txt:
+854d2bea94e393e06a474b14f492222d9e22825548d114172b6ac44e98f7b460
+CertUtil: -hashfile command completed successfully.
+PS C:\dev\avaliado> git config core.autocrlf
+true
+PS C:\dev\avaliado> (Get-Content exemplos\declaracao_ficticia.txt -Raw).Contains("`r`n")
+True
