@@ -1,0 +1,2 @@
+Documento de teste da validacao cruzada - Etapa 2.
+Linha 2 com acentuacao: ção

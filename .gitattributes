@@ -3,3 +3,5 @@ exemplos/certificado_ficticio.txt -text
 *.sig binary
 *.sha256 -text
 *.sh text eol=lf
+# Artefatos de teste da Etapa 2: manter os bytes exatos (hash/assinatura dependem disso).
+docs/evidencias/*/artefatos/** -text
