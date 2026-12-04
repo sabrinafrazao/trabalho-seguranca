@@ -100,4 +100,4 @@ Nenhuma outra não conformidade foi observada nos mecanismos de integridade e as
 - **Principais problemas e limitações:** NC-02 (suíte automatizada falha no Windows por incompatibilidade de codificação entre a CLI e os testes), de gravidade média, e NC-01 (exemplos do README não reproduzíveis no Windows por causa da conversão de quebras de linha), de gravidade baixa. As duas afetam a reprodutibilidade no Windows e não os mecanismos criptográficos.
 - **Classificação final: CONFORME.** Todos os testes obrigatórios (T01–T08) foram aprovados. As não conformidades identificadas são de portabilidade e documentação e não afetam os mecanismos de integridade e assinatura digital.
 
-**Issue no repositório avaliado:** `[link da Issue — PREENCHER]`
+**Issue no repositório avaliado:** https://github.com/Fiogooo/TrabalhoSI/issues/1
